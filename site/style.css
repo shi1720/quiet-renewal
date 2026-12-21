@@ -49,7 +49,8 @@ form>button.primary{width:100%;margin-top:.7rem}
 summary{cursor:pointer;font-weight:700}
 .model p{margin-top:.66rem}
 .notice{background:#e9f1de;border:1px solid #a9bf9f;margin:.2rem 0 .7rem;padding:.6rem .8rem;border-radius:.5rem}
-.notice.error,#receipt-error{color:#8c261b}
+.notice.error,#receipt-error,#checkout-error{color:#8c261b}
+.checkout-note{color:var(--dim);font-size:.9rem;margin:.6rem 0}
 dialog{width:min(28rem,calc(100% - 2rem));color:var(--ink);border:1px solid var(--line);border-radius:1rem;background:var(--panel);padding:1.35rem}
 dialog::backdrop{background:#142b26a8}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.introduction{display:block;padding-bottom:2rem}.hero-note{margin-top:1.3rem;width:auto}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{width:calc(100% - 1.75rem)}}

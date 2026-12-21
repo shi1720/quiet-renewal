@@ -1,6 +1,6 @@
 # Quiet Renewal
 
-Quiet Renewal helps animal shelters recover interrupted monthly pledges. Staff can see which overdue pledges are most likely to remain unpaid, simulate a consented service reminder, and reconcile a provider receipt. New fictional pledges can be added through the same workflow.
+Quiet Renewal helps animal shelters recover interrupted monthly pledges. Staff can see which overdue pledges are most likely to remain unpaid, simulate a consented service reminder, and reconcile a provider receipt. Judges can add a fictional pledge and complete a donor checkout in the browser to see the receipt settle it.
 
 ## Who pays and where the money goes
 

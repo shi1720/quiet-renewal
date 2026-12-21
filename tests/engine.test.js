@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { probability, recordReceipt, summarize, updatePledge, validatePledge } from "../site/engine.js";
+import {
+  completeSandboxCheckout, probability, recordReceipt, summarize, updatePledge, validatePledge,
+} from "../site/engine.js";
 
 const pledge = validatePledge({
   id: "care-1", label: "Care club", sen: 3000, daysLate: 10,
@@ -39,4 +41,14 @@ test("bad histories and fractional or out-of-range amounts are rejected", () => 
   for (const patch of [{ renewals: 0 }, { daysLate: 22 }, { sen: 100.5 }, { label: " " }, { id: "=SUM()" }]) {
     assert.throws(() => validatePledge({ ...pledge, ...patch }));
   }
+});
+
+test("sandbox checkout reconciles only the selected pledge and replays once", () => {
+  const other = { ...pledge, id: "care-2" };
+  const settled = completeSandboxCheckout([pledge, other], other.id);
+  assert.equal(settled[1].receipt, "demo-checkout-care-2");
+  assert.strictEqual(settled[0], pledge);
+  assert.equal(summarize(settled).settled, other.sen);
+  assert.strictEqual(completeSandboxCheckout(settled, other.id), settled);
+  assert.throws(() => completeSandboxCheckout(settled, "unknown"), /does not exist/);
 });

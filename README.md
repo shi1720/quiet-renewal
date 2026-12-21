@@ -10,7 +10,7 @@ Run `python3 -m http.server 8898 --bind 127.0.0.1 --directory site` from this di
 
 1. Add a fictional overdue pledge or select a fixture.
 2. Simulate a billing reminder for a donor who opted in. Remove consent to test suppression. The sandbox allows at most one reminder per pledge.
-3. Record a simulated provider receipt. An incorrect amount or a receipt already applied to a different pledge fails reconciliation. Replaying the same receipt for the same pledge leaves the ledger unchanged.
+3. Open donor checkout and confirm a simulated gift, or manually record a simulated provider receipt. An incorrect amount or a receipt already applied to a different pledge fails reconciliation. Replaying the same receipt for the same pledge leaves the ledger unchanged.
 4. Compare overdue totals, modeled shortfall and reconciled receipts. Shortfall and receipts update immediately.
 
 ## Model

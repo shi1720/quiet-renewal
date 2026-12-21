@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A recurring pledge recovery sandbox for animal shelters.">
+  <title>Quiet Renewal · Shelter pledge recovery</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#pledges">Skip to pledge queue</a>
+  <header class="masthead">
+    <div class="shell topbar"><span class="brand">Quiet Renewal</span><span class="badge">Sandbox</span></div>
+    <div class="shell introduction">
+      <div>
+        <h1>Keep monthly care funded.</h1>
+        <p>Prioritize overdue shelter pledges, rehearse a consented reminder, and reconcile a sandbox receipt.</p>
+      </div>
+      <div class="hero-note"><strong>Demo data only</strong><span>Payments and reminders are simulated. Use fictional references and labels.</span></div>
+    </div>
+  </header>
+  <main class="shell">
+    <dl class="metrics" aria-label="Pledge summary">
+      <div><dt>Overdue pledges</dt><dd id="outstanding">—</dd></div>
+      <div><dt>Projected shortfall <small>Model estimate</small></dt><dd id="risk">—</dd></div>
+      <div><dt>Sandbox receipts</dt><dd id="settled">—</dd></div>
+      <div><dt>Eligible reminders</dt><dd id="contactable">—</dd></div>
+    </dl>
+    <div class="grid">
+      <section class="panel queue" aria-labelledby="pledges">
+        <div class="section-head"><div><h2 id="pledges" tabindex="-1">Pledge queue</h2><p>Eligible reminders appear first, ordered by estimated shortfall.</p></div><button class="subtle" id="reset" type="button">Reset demo</button></div>
+        <p id="notice" role="status" class="notice" tabindex="-1" hidden></p>
+        <div id="queue"></div>
+      </section>
+      <aside>
+        <form id="add" class="panel">
+          <h2>Add a sandbox pledge</h2>
+          <label for="id">Pledge reference</label><input id="id" name="id" placeholder="e.g. pledge_42" required maxlength="36">
+          <label for="label">Fictional label</label><input id="label" name="label" placeholder="e.g. Foster Care Circle" required maxlength="65">
+          <label for="amount">Pledged amount (RM)</label><input id="amount" name="amount" type="number" min="1" max="10000" step=".01" value="45" required>
+          <div class="fields">
+            <div><label for="days">Days overdue</label><input id="days" name="days" type="number" min="1" max="21" value="7" required></div>
+            <div><label for="renewals">Previous renewals</label><input id="renewals" name="renewals" type="number" min="0" max="18" value="5" required></div>
+            <div><label for="misses">Previous misses</label><input id="misses" name="misses" type="number" min="0" max="4" value="1" required></div>
+          </div>
+          <label class="check"><input type="checkbox" name="declined"> Last payment attempt declined</label>
+          <label class="check"><input type="checkbox" name="consent"> Donor opted in to billing reminders</label>
+          <button class="primary" type="submit">Add pledge</button>
+        </form>
+        <details class="panel model">
+          <summary>How the estimate works</summary>
+          <p>Risk is the estimated chance of missing this renewal. The model uses days late, whether billing was declined, and renewal history. The shortfall is risk × amount. Consent controls contact eligibility independently.</p>
+          <p id="model-result"></p>
+          <p>Scores come from synthetic data. Real-world accuracy and reminder impact are unmeasured.</p>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <dialog id="receipt-dialog" aria-labelledby="receipt-heading">
+    <form id="receipt-form">
+      <h2 id="receipt-heading">Record sandbox receipt</h2>
+      <p id="receipt-context"></p>
+      <label for="receipt-id">Sandbox receipt reference</label>
+      <input id="receipt-id" name="receipt" pattern="demo-[A-Za-z0-9_\-]+" maxlength="60" required>
+      <label for="receipt-rm">Amount received (RM)</label>
+      <input id="receipt-rm" name="amount" type="number" min="1" max="10000" step=".01" required>
+      <p id="receipt-error" role="alert"></p>
+      <div class="actions"><button class="primary">Record receipt</button><button type="button" class="subtle" id="cancel">Cancel</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

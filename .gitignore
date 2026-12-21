@@ -1,0 +1,5 @@
+__pycache__/
+capture_server.py
+media/
+metrics.json
+render_walkthrough.py

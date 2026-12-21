@@ -1,0 +1,6 @@
+{
+  "name": "quiet-renewal",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

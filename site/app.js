@@ -1,7 +1,7 @@
 import { model } from "./model-data.js";
 import {
   completeSandboxCheckout, probability, recordReceipt, summarize, updatePledge, validatePledge,
-} from "./engine.js";
+} from "./engine.js?v=2";
 
 const byId = (id) => document.getElementById(id);
 const money = new Intl.NumberFormat("en-MY", { style: "currency", currency: "MYR" });

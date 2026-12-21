@@ -50,6 +50,12 @@ export function recordReceipt(rows, id, receipt, sen) {
   return rows.map((entry) => entry === pledge ? { ...entry, state: "settled", receipt } : entry);
 }
 
+export function completeSandboxCheckout(rows, id) {
+  const pledge = rows.find((entry) => entry.id === id);
+  if (!pledge) throw new Error("Pledge reference does not exist.");
+  return recordReceipt(rows, id, `demo-checkout-${id}`, pledge.sen);
+}
+
 export function summarize(rows) {
   return rows.reduce((totals, pledge) => {
     if (pledge.state === "settled") {

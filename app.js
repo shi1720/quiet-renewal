@@ -1,5 +1,7 @@
 import { model } from "./model-data.js";
-import { probability, recordReceipt, summarize, updatePledge, validatePledge } from "./engine.js";
+import {
+  completeSandboxCheckout, probability, recordReceipt, summarize, updatePledge, validatePledge,
+} from "./engine.js";
 
 const byId = (id) => document.getElementById(id);
 const money = new Intl.NumberFormat("en-MY", { style: "currency", currency: "MYR" });
@@ -44,6 +46,7 @@ function button(text, label, callback) {
 }
 
 let receiptPledgeId;
+let checkoutPledgeId;
 function openReceipt(pledge) {
   receiptPledgeId = pledge.id;
   byId("receipt-context").textContent = `${pledge.label} · ${format(pledge.sen)}`;
@@ -51,6 +54,13 @@ function openReceipt(pledge) {
   byId("receipt-rm").value = (pledge.sen / 100).toFixed(2);
   byId("receipt-error").textContent = "";
   byId("receipt-dialog").showModal();
+}
+
+function openCheckout(pledge) {
+  checkoutPledgeId = pledge.id;
+  byId("checkout-context").textContent = `${pledge.label} · ${format(pledge.sen)}`;
+  byId("checkout-error").textContent = "";
+  byId("checkout-dialog").showModal();
 }
 
 function renderRow(pledge) {
@@ -73,6 +83,7 @@ function renderRow(pledge) {
       actions.append(button("Remove consent", `Remove consent for ${pledge.label}`, () => act(pledge.id, "optout")));
     }
     actions.append(button("Record receipt", `Record receipt for ${pledge.label}`, () => openReceipt(pledge)));
+    actions.append(button("Try donor checkout", `Try donor checkout for ${pledge.label}`, () => openCheckout(pledge)));
     row.append(actions);
   }
   return row;
@@ -127,6 +138,19 @@ byId("receipt-form").addEventListener("submit", (event) => {
 });
 
 byId("cancel").addEventListener("click", () => byId("receipt-dialog").close());
+byId("checkout-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    pledges = completeSandboxCheckout(pledges, checkoutPledgeId);
+    byId("checkout-dialog").close();
+    render();
+    announce("Sandbox checkout completed and receipt reconciled. No money moved.");
+    byId("notice").focus();
+  } catch (error) {
+    byId("checkout-error").textContent = error.message;
+  }
+});
+byId("cancel-checkout").addEventListener("click", () => byId("checkout-dialog").close());
 byId("reset").addEventListener("click", () => {
   pledges = makeSeed();
   byId("add").reset();
